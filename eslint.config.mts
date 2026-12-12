@@ -1,17 +1,13 @@
-// @ts-check
-
-import eslint from '@eslint/js';
+import { defineConfig } from 'eslint/config';
+import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
-export default tseslint.config(
-    eslint.configs.recommended,
-    ...tseslint.configs.strict,
+export default defineConfig([
     {
         files: ['**/*.ts'],
-        languageOptions: {
-            ecmaVersion: 6,
-            sourceType: 'module',
-        },
+        extends: [tseslint.configs.strict],
+        languageOptions: { globals: globals.node },
+        ignores: ['.vscode-test', '.vscode-test-web', 'node_modules', 'dist', '**/*.d.ts'],
         rules: {
             '@typescript-eslint/no-unused-vars': 'off',
             '@typescript-eslint/no-extraneous-class': 'off',
@@ -44,7 +40,4 @@ export default tseslint.config(
             curly: 'warn',
         },
     },
-    {
-        ignores: ['.vscode-test', '.vscode-test-web', 'node_modules', 'dist', '**/*.js', '**/*.d.ts'],
-    }
-);
+]);
