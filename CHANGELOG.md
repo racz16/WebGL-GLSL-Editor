@@ -1,6 +1,19 @@
 <!-- markdownlint-disable MD026 -->
 # Change Log
 
+## [1.3.10] - 2026.12.12.
+
+### Improved
+
+* Adding support for vue SFC files (thanks Liam Potter)
+* Updated packages
+* Other small updates
+
+### Fixed
+
+* Fixing cases without statements in switch-case (thanks Determinated738)
+* Other small fixes
+
 ## [1.3.9] - 2025.09.13.
 
 ### Improved

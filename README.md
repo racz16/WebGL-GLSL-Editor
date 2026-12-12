@@ -212,6 +212,12 @@ You can find the user-provided issues on [GitHub](https://github.com/racz16/WebG
 
 For more information, see the [changelog](CHANGELOG.md).
 
+### 1.3.10
+
+* Adding support for vue SFC files (thanks Liam Potter)
+* Fixing cases without statements in switch-case (thanks Determinated738)
+* Other small changes and bugfixes
+
 ### 1.3.9
 
 * Making compiler execution more robust
