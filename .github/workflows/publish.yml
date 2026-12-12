@@ -6,6 +6,9 @@ on:
 jobs:
     publish:
         runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            id-token: write
         steps:
             - name: Checkout
               uses: actions/checkout@v7
@@ -34,6 +37,4 @@ jobs:
             - name: Package to linux-x64
               run: npm run package-linux-x64
             - name: Publish
-              run: npx vsce publish --packagePath $(find . -type f -name "*.vsix" | paste -sd " ")
-              env:
-                  VSCE_PAT: ${{ secrets.VSCE_PAT }}
+              run: npx vsce publish --oidc --packagePath $(find . -type f -name "*.vsix" | paste -sd " ")
