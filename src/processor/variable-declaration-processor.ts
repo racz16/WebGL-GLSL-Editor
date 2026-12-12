@@ -193,8 +193,8 @@ export class VariableDeclarationProcessor {
                 0
             );
             if (!tu.qualifiers.some((q) => q.name.startsWith('layout'))) {
-                const name = null;
-                const nameInterval = null;
+                const name: string = null;
+                const nameInterval: Interval = null;
                 const declarationInterval = Helper.getIntervalFromParserRule(vdc, this.di);
                 const vd = new VariableDeclaration(
                     name,

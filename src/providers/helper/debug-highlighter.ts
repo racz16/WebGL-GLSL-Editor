@@ -37,10 +37,10 @@ export class DebugHighlighter implements DocumentHighlightProvider {
         return [new DocumentHighlight(this.di.intervalToRange(scope.interval))];
     }
 
-    private regionHighlight(region: string): Array<DocumentHighlight> {
+    private regionHighlight(region: 'forHeaderRegions' | 'scopelessInterfaceBlockRegions'): Array<DocumentHighlight> {
         const result = new Array<DocumentHighlight>();
         const offset = this.di.positionToOffset(this.position);
-        for (const interval of this.di[region]) {
+        for (const interval of this.di.getRegions()[region]) {
             if (interval.startIndex <= offset && interval.stopIndex >= offset) {
                 result.push(new DocumentHighlight(this.di.intervalToRange(interval)));
             }

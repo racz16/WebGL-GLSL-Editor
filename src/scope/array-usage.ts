@@ -6,7 +6,7 @@ export class ArrayUsage {
     public readonly interval: Interval;
     public readonly multidimensional: boolean;
 
-    public constructor(arraySize = Constants.INVALID, interval = null, multidimensional = false) {
+    public constructor(arraySize = Constants.INVALID, interval: Interval = null, multidimensional = false) {
         this.arraySize = arraySize;
         this.interval = interval;
         this.multidimensional = multidimensional;
