@@ -61,7 +61,7 @@ export class GlslCallHierarchyProvider
         return results;
     }
 
-    protected processFunctionPrototype(fp: FunctionDeclaration): Array<HierarchyElement> {
+    protected override processFunctionPrototype(fp: FunctionDeclaration): Array<HierarchyElement> {
         if (fp.logicalFunction.definitions.length) {
             return this.processFunctionDefinition(fp.logicalFunction.definitions[0]);
         }
@@ -75,7 +75,7 @@ export class GlslCallHierarchyProvider
         }
     }
 
-    protected processFunctionDefinition(fd: FunctionDeclaration): Array<HierarchyElement> {
+    protected override processFunctionDefinition(fd: FunctionDeclaration): Array<HierarchyElement> {
         if (this.stage === HierarcySearchStage.PREPARE) {
             const item = this.createItemFromDeclaration(fd);
             return [new HierarchyElement(item, fd.logicalFunction)];
@@ -86,7 +86,7 @@ export class GlslCallHierarchyProvider
         }
     }
 
-    protected processFunctionCall(fc: FunctionCall): Array<HierarchyElement> {
+    protected override processFunctionCall(fc: FunctionCall): Array<HierarchyElement> {
         if (this.stage === HierarcySearchStage.PREPARE) {
             return this.createPrepareElementsFromCall(fc);
         } else if (this.stage === HierarcySearchStage.INCOMING) {
@@ -99,7 +99,7 @@ export class GlslCallHierarchyProvider
         }
     }
 
-    protected processTypeDeclaration(td: TypeDeclaration): Array<HierarchyElement> {
+    protected override processTypeDeclaration(td: TypeDeclaration): Array<HierarchyElement> {
         if (this.stage === HierarcySearchStage.PREPARE) {
             const item = this.createItemFromTypeDeclaration(td);
             return [new HierarchyElement(item, null)];
@@ -114,7 +114,7 @@ export class GlslCallHierarchyProvider
         }
     }
 
-    protected defaultReturn(): Array<HierarchyElement> {
+    protected override defaultReturn(): Array<HierarchyElement> {
         return this.stage === HierarcySearchStage.PREPARE ? null : [];
     }
 

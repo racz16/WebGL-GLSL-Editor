@@ -28,37 +28,37 @@ export class GlslDefinitionProvider
         return this.processElements(document, position);
     }
 
-    protected processFunctionPrototype(fp: FunctionDeclaration): Array<Location> | Location {
+    protected override processFunctionPrototype(fp: FunctionDeclaration): Array<Location> | Location {
         return this.processFunction(fp.logicalFunction);
     }
 
-    protected processFunctionDefinition(fd: FunctionDeclaration): Array<Location> | Location {
+    protected override processFunctionDefinition(fd: FunctionDeclaration): Array<Location> | Location {
         return this.processFunction(fd.logicalFunction);
     }
 
-    protected processFunctionCall(fc: FunctionCall): Array<Location> | Location {
+    protected override processFunctionCall(fc: FunctionCall): Array<Location> | Location {
         return this.processFunction(fc.logicalFunction);
     }
 
-    protected processVariableDeclaration(vd: VariableDeclaration): Location {
+    protected override processVariableDeclaration(vd: VariableDeclaration): Location {
         if (!vd.nameInterval.isInjected()) {
             return this.di.intervalToLocation(vd.nameInterval);
         }
         return null;
     }
 
-    protected processVariableUsage(vu: VariableUsage): Location {
+    protected override processVariableUsage(vu: VariableUsage): Location {
         return this.processUsage(vu);
     }
 
-    protected processTypeDeclaration(td: TypeDeclaration): Location {
+    protected override processTypeDeclaration(td: TypeDeclaration): Location {
         if (!td.nameInterval.isInjected()) {
             return this.di.intervalToLocation(td.nameInterval);
         }
         return null;
     }
 
-    protected processTypeUsage(tu: TypeUsage): Location {
+    protected override processTypeUsage(tu: TypeUsage): Location {
         return this.processUsage(tu);
     }
 

@@ -29,31 +29,31 @@ export class GlslReferenceProvider extends PositionalProviderBase<Array<Location
         return this.processElements(document, position);
     }
 
-    protected processFunctionPrototype(fp: FunctionDeclaration): Array<Location> {
+    protected override processFunctionPrototype(fp: FunctionDeclaration): Array<Location> {
         return this.processFunction(fp.logicalFunction);
     }
 
-    protected processFunctionDefinition(fd: FunctionDeclaration): Array<Location> {
+    protected override processFunctionDefinition(fd: FunctionDeclaration): Array<Location> {
         return this.processFunction(fd.logicalFunction);
     }
 
-    protected processFunctionCall(fc: FunctionCall): Array<Location> {
+    protected override processFunctionCall(fc: FunctionCall): Array<Location> {
         return this.processFunction(fc.logicalFunction);
     }
 
-    protected processVariableDeclaration(vd: VariableDeclaration): Array<Location> {
+    protected override processVariableDeclaration(vd: VariableDeclaration): Array<Location> {
         return this.processDeclaration(vd);
     }
 
-    protected processVariableUsage(vu: VariableUsage): Array<Location> {
+    protected override processVariableUsage(vu: VariableUsage): Array<Location> {
         return this.processUsage(vu);
     }
 
-    protected processTypeDeclaration(td: TypeDeclaration): Array<Location> {
+    protected override processTypeDeclaration(td: TypeDeclaration): Array<Location> {
         return this.processDeclaration(td);
     }
 
-    protected processTypeUsage(tu: TypeUsage): Array<Location> {
+    protected override processTypeUsage(tu: TypeUsage): Array<Location> {
         return this.processUsage(tu);
     }
 

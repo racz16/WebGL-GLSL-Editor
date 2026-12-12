@@ -20,7 +20,7 @@ export class GlslHoverProvider extends PositionalProviderBase<Hover> implements 
         return this.processElements(document, position);
     }
 
-    protected processFunctionCall(fc: FunctionCall): Hover {
+    protected override processFunctionCall(fc: FunctionCall): Hover {
         const fd = fc.logicalFunction?.getDeclaration();
         if (fd && Helper.isInCorrectStage(fd.stage, this.di)) {
             const fi = this.di.builtin.functionSummaries.get(fd.name);
@@ -35,7 +35,7 @@ export class GlslHoverProvider extends PositionalProviderBase<Hover> implements 
         return null;
     }
 
-    protected processVariableUsage(vu: VariableUsage): Hover {
+    protected override processVariableUsage(vu: VariableUsage): Hover {
         if (vu.declaration && Helper.isInCorrectStage(vu.declaration.stage, this.di)) {
             if (vu.declaration.summary) {
                 return new Hover(vu.declaration.summary);
@@ -47,7 +47,7 @@ export class GlslHoverProvider extends PositionalProviderBase<Hover> implements 
         return null;
     }
 
-    protected processTypeUsage(tu: TypeUsage): Hover {
+    protected override processTypeUsage(tu: TypeUsage): Hover {
         if (tu.declaration && tu.declaration.typeCategory === TypeCategory.CUSTOM && !tu.declaration.interfaceBlock) {
             const md = new MarkdownString(tu.declaration.toStringDocumentation());
             return new Hover(md);

@@ -29,31 +29,31 @@ export class GlslDocumentHighlightProvider
         return this.processElements(document, position);
     }
 
-    protected processFunctionPrototype(fp: FunctionDeclaration): Array<DocumentHighlight> {
+    protected override processFunctionPrototype(fp: FunctionDeclaration): Array<DocumentHighlight> {
         return this.processFunction(fp.logicalFunction);
     }
 
-    protected processFunctionDefinition(fd: FunctionDeclaration): Array<DocumentHighlight> {
+    protected override processFunctionDefinition(fd: FunctionDeclaration): Array<DocumentHighlight> {
         return this.processFunction(fd.logicalFunction);
     }
 
-    protected processFunctionCall(fc: FunctionCall): Array<DocumentHighlight> {
+    protected override processFunctionCall(fc: FunctionCall): Array<DocumentHighlight> {
         return this.processFunction(fc.logicalFunction);
     }
 
-    protected processVariableDeclaration(vd: VariableDeclaration): Array<DocumentHighlight> {
+    protected override processVariableDeclaration(vd: VariableDeclaration): Array<DocumentHighlight> {
         return this.processDeclaration(vd);
     }
 
-    protected processVariableUsage(vu: VariableUsage): Array<DocumentHighlight> {
+    protected override processVariableUsage(vu: VariableUsage): Array<DocumentHighlight> {
         return this.processUsage(vu);
     }
 
-    protected processTypeDeclaration(td: TypeDeclaration): Array<DocumentHighlight> {
+    protected override processTypeDeclaration(td: TypeDeclaration): Array<DocumentHighlight> {
         return this.processDeclaration(td);
     }
 
-    protected processTypeUsage(tu: TypeUsage): Array<DocumentHighlight> {
+    protected override processTypeUsage(tu: TypeUsage): Array<DocumentHighlight> {
         return this.processUsage(tu);
     }
 

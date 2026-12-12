@@ -22,7 +22,7 @@ export class GlslTypeDefinitionProvider extends PositionalProviderBase<Location>
         return this.processElements(document, position);
     }
 
-    protected processFunctionCall(fc: FunctionCall): Location {
+    protected override processFunctionCall(fc: FunctionCall): Location {
         const scope = this.di.getScopeAt(this.position);
         const td = TypeDeclarationProcessor.searchTypeDeclaration(fc.name, fc.nameInterval, scope, this.di);
         if (td && !td.builtin && !td.nameInterval.isInjected()) {
@@ -31,7 +31,7 @@ export class GlslTypeDefinitionProvider extends PositionalProviderBase<Location>
         return null;
     }
 
-    protected processVariableDeclaration(vd: VariableDeclaration): Location {
+    protected override processVariableDeclaration(vd: VariableDeclaration): Location {
         const td = vd.type.declaration;
         if (td && !td.builtin) {
             if (td.nameInterval && !td.nameInterval.isInjected()) {
@@ -43,7 +43,7 @@ export class GlslTypeDefinitionProvider extends PositionalProviderBase<Location>
         return null;
     }
 
-    protected processVariableUsage(vu: VariableUsage): Location {
+    protected override processVariableUsage(vu: VariableUsage): Location {
         const vd = vu.declaration;
         return vd ? this.processVariableDeclaration(vd) : null;
     }

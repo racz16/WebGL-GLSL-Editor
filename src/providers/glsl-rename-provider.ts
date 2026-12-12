@@ -222,15 +222,15 @@ export class GlslRenameProvider extends PositionalProviderBase<Range> implements
         return this.processElements(document, position);
     }
 
-    protected processFunctionPrototype(fp: FunctionDeclaration): Range {
+    protected override processFunctionPrototype(fp: FunctionDeclaration): Range {
         return this.processFunction(fp.logicalFunction, fp.nameInterval);
     }
 
-    protected processFunctionDefinition(fd: FunctionDeclaration): Range {
+    protected override processFunctionDefinition(fd: FunctionDeclaration): Range {
         return this.processFunction(fd.logicalFunction, fd.nameInterval);
     }
 
-    protected processFunctionCall(fc: FunctionCall): Range {
+    protected override processFunctionCall(fc: FunctionCall): Range {
         if (!fc.builtin) {
             const fd = fc.logicalFunction.getDeclaration();
             if (fd.ctor) {
@@ -242,7 +242,7 @@ export class GlslRenameProvider extends PositionalProviderBase<Range> implements
         return this.defaultReturn();
     }
 
-    protected processVariableDeclaration(vd: VariableDeclaration): Range {
+    protected override processVariableDeclaration(vd: VariableDeclaration): Range {
         if (!vd.declarationInterval.isInjected()) {
             this.vd = vd;
             this.scope = vd.scope;
@@ -251,7 +251,7 @@ export class GlslRenameProvider extends PositionalProviderBase<Range> implements
         return this.defaultReturn();
     }
 
-    protected processVariableUsage(vu: VariableUsage): Range {
+    protected override processVariableUsage(vu: VariableUsage): Range {
         if (vu.declaration && !vu.declaration.builtin && !vu.declaration.nameInterval.isInjected()) {
             this.vd = vu.declaration;
             this.scope = vu.scope;
@@ -260,7 +260,7 @@ export class GlslRenameProvider extends PositionalProviderBase<Range> implements
         return this.defaultReturn();
     }
 
-    protected processTypeDeclaration(td: TypeDeclaration, interval: Interval = null): Range {
+    protected override processTypeDeclaration(td: TypeDeclaration, interval: Interval = null): Range {
         if (!td.interval.isInjected()) {
             this.td = td;
             this.scope = td.scope;
@@ -269,7 +269,7 @@ export class GlslRenameProvider extends PositionalProviderBase<Range> implements
         return this.defaultReturn();
     }
 
-    protected processTypeUsage(tu: TypeUsage): Range {
+    protected override processTypeUsage(tu: TypeUsage): Range {
         if (tu.declaration && !tu.declaration.builtin && !tu.declaration.interval.isInjected()) {
             this.td = tu.declaration;
             this.scope = tu.scope;
@@ -290,7 +290,7 @@ export class GlslRenameProvider extends PositionalProviderBase<Range> implements
         return this.defaultReturn();
     }
 
-    protected defaultReturn(): Range {
+    protected override defaultReturn(): Range {
         throw new Error(`Can't rename this token`);
     }
 }

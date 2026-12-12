@@ -24,15 +24,15 @@ export class GlslImplementationProvider
         return this.processElements(document, position);
     }
 
-    protected processFunctionPrototype(fp: FunctionDeclaration): Array<Location> {
+    protected override processFunctionPrototype(fp: FunctionDeclaration): Array<Location> {
         return this.processFunction(fp.logicalFunction);
     }
 
-    protected processFunctionDefinition(fd: FunctionDeclaration): Array<Location> {
+    protected override processFunctionDefinition(fd: FunctionDeclaration): Array<Location> {
         return this.processFunction(fd.logicalFunction);
     }
 
-    protected processFunctionCall(fc: FunctionCall): Array<Location> {
+    protected override processFunctionCall(fc: FunctionCall): Array<Location> {
         return this.processFunction(fc.logicalFunction);
     }
 

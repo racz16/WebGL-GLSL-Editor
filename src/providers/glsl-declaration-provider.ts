@@ -25,37 +25,37 @@ export class GlslDeclarationProvider extends PositionalProviderBase<Declaration>
         return this.processElements(document, position);
     }
 
-    protected processFunctionPrototype(fp: FunctionDeclaration): Declaration {
+    protected override processFunctionPrototype(fp: FunctionDeclaration): Declaration {
         return this.processFunction(fp.logicalFunction);
     }
 
-    protected processFunctionDefinition(fd: FunctionDeclaration): Declaration {
+    protected override processFunctionDefinition(fd: FunctionDeclaration): Declaration {
         return this.processFunction(fd.logicalFunction);
     }
 
-    protected processFunctionCall(fc: FunctionCall): Declaration {
+    protected override processFunctionCall(fc: FunctionCall): Declaration {
         return this.processFunction(fc.logicalFunction);
     }
 
-    protected processVariableDeclaration(vd: VariableDeclaration): Declaration {
+    protected override processVariableDeclaration(vd: VariableDeclaration): Declaration {
         if (!vd.nameInterval.isInjected()) {
             return this.di.intervalToLocation(vd.nameInterval);
         }
         return null;
     }
 
-    protected processVariableUsage(vu: VariableUsage): Declaration {
+    protected override processVariableUsage(vu: VariableUsage): Declaration {
         return this.processUsage(vu);
     }
 
-    protected processTypeDeclaration(td: TypeDeclaration): Declaration {
+    protected override processTypeDeclaration(td: TypeDeclaration): Declaration {
         if (!td.nameInterval.isInjected()) {
             return this.di.intervalToLocation(td.nameInterval);
         }
         return null;
     }
 
-    protected processTypeUsage(tu: TypeUsage): Declaration {
+    protected override processTypeUsage(tu: TypeUsage): Declaration {
         return this.processUsage(tu);
     }
 
